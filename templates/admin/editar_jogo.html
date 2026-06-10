@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Editar Jogo
+
+    </title>
+
+
+    <!-- css -->
+    <link
+    rel="stylesheet"
+
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+    <!-- container -->
+    <div class="form-jogo-container">
+
+
+        <!-- título -->
+        <h1>
+
+            Editar Jogo
+
+        </h1>
+
+
+        <!-- formulário -->
+        <form method="POST">
+
+
+            <!-- título -->
+            <label>
+
+                Título do jogo
+
+            </label>
+
+            <input
+            type="text"
+
+            name="titulo"
+
+            value="{{ jogo.titulo }}"
+
+            required>
+
+
+            <!-- descrição -->
+            <label>
+
+                Descrição
+
+            </label>
+
+            <textarea
+            name="descricao"
+
+            required>{{ jogo.descricao }}</textarea>
+
+
+            <!-- preço -->
+            <label>
+
+                Preço
+
+            </label>
+
+            <input
+            type="number"
+
+            step="0.01"
+
+            name="preco"
+
+            value="{{ jogo.preco }}"
+
+            required>
+
+
+            <!-- imagem -->
+            <label>
+
+                URL da imagem
+
+            </label>
+
+            <input
+            type="text"
+
+            name="imagem"
+
+            value="{{ jogo.imagem }}"
+
+            required>
+
+
+            <!-- estoque -->
+            <label>
+
+                Estoque
+
+            </label>
+
+            <input
+            type="number"
+
+            name="estoque"
+
+            value="{{ jogo.estoque }}"
+
+            required>
+
+
+            <!-- categoria -->
+            <label>
+
+                Categoria
+
+            </label>
+
+            <select
+            name="id_categoria"
+
+            required>
+
+
+                {% for categoria in categorias %}
+
+
+                <option
+
+                value="{{ categoria.id_categoria }}"
+
+                {% if categoria.id_categoria == jogo.id_categoria %}
+                selected
+                {% endif %}
+
+                >
+
+                    {{ categoria.nome_categoria }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <!-- botão -->
+            <button type="submit">
+
+                Salvar Alterações
+
+            </button>
+
+        </form>
+
+
+        <!-- voltar -->
+        <a
+        href="/dashboard"
+
+        class="btn-voltar">
+
+            Voltar ao Dashboard
+
+        </a>
+
+    </div>
+
+
+</body>
+
+</html>

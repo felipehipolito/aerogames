@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Aerogames
+
+    </title>
+
+
+    <!-- css -->
+    <link
+    rel="stylesheet"
+
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+    FUNDO
+    ========================================= -->
+
+    <div class="bg-blur blur1"></div>
+
+    <div class="bg-blur blur2"></div>
+
+
+    <!-- =========================================
+    NAVBAR
+    ========================================= -->
+
+    <header class="navbar">
+
+
+        <!-- logo -->
+        <div class="logo">
+
+            <img
+            src="{{ url_for('static', filename='img/logo.png') }}">
+
+
+            <h1>
+
+                AEROGAMES
+
+            </h1>
+
+        </div>
+
+
+        <!-- menu -->
+        <nav>
+
+            <a href="/home">
+
+                Início
+
+            </a>
+
+
+            <a href="#jogos">
+
+                Jogos
+
+            </a>
+
+
+            <a href="#categorias">
+
+                Categorias
+
+            </a>
+
+            <a href="/carrinho">
+
+                Carrinho
+
+            </a>
+
+            {% if session.get('id_cliente') %}
+                <a href="/perfil" class="nav-item">Meu Perfil</a>
+                <a href="/logout" class="nav-item btn-logout-nav" style="color: #ff4a4a; font-weight: bold;">LOGOUT</a>
+            {% else %}
+                <a href="{{ url_for('cliente.login') }}" class="nav-item">Login</a>
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================
+    HERO
+    ========================================= -->
+
+    <section class="hero">
+
+
+        <div class="hero-content">
+
+
+            <h1>
+
+                A Nova Geração
+                <span>Dos Games</span>
+
+            </h1>
+
+
+            <p>
+
+                Descubra os melhores jogos da atualidade
+                com promoções exclusivas e uma experiência
+                moderna e imersiva.
+
+            </p>
+
+
+            <a
+            href="#jogos"
+
+            class="btn-hero">
+
+                Explorar Jogos
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="pesquisa-section">
+
+    <form action="/home" method="GET">
+
+        <input
+        type="text"
+
+        name="pesquisa"
+
+        placeholder="Pesquisar jogo..."
+
+        value="{{ pesquisa if pesquisa else '' }}">
+
+        {% if categoria_ativa %}
+        <input
+        type="hidden"
+
+        name="categoria"
+
+        value="{{ categoria_ativa }}">
+        {% endif %}
+
+        <button type="submit">
+
+            Pesquisar
+
+        </button>
+
+    </form>
+
+</section>
+
+
+    <!-- =========================================
+    CATEGORIAS
+    ========================================= -->
+
+<section
+class="categorias-section"
+id="categorias">
+
+    <h2>
+        Categorias
+    </h2>
+
+    <div class="categorias">
+
+        <a
+        href="/home"
+        class="categoria {% if not categoria_ativa %}categoria-ativa{% endif %}">
+
+            Todos
+
+        </a>
+
+        {% for categoria in categorias %}
+
+        <a
+        href="/home?categoria={{ categoria['id_categoria'] }}"
+        class="categoria {% if categoria_ativa|string == categoria['id_categoria']|string %}categoria-ativa{% endif %}">
+
+            {{ categoria['nome_categoria'] }}
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+    <!-- =========================================
+    JOGOS
+    ========================================= -->
+
+    <section
+    class="jogos-section"
+
+    id="jogos">
+
+
+        <h2>
+
+            Jogos em Destaque
+
+        </h2>
+
+
+        <div class="jogos">
+
+
+            {% for jogo in jogos %}
+
+
+            <!-- card -->
+            <div class="card-jogo">
+
+
+                <!-- imagem -->
+                <img
+                src="{{ jogo['imagem'] }}"
+
+                alt="{{ jogo['titulo'] }}">
+
+
+                <!-- conteúdo -->
+                <div class="conteudo-jogo">
+
+
+                    <!-- categoria -->
+                    <span class="categoria-jogo">
+
+                        {{ jogo['nome_categoria'] }}
+
+                    </span>
+
+
+                    <!-- título -->
+                    <h2>
+
+                        {{ jogo['titulo'] }}
+
+                    </h2>
+
+
+                    <!-- descrição -->
+                    <p>
+
+                        {{ jogo['descricao'] }}
+
+                    </p>
+
+
+                    <!-- rodapé -->
+                    <div class="rodape-jogo">
+
+
+                        <span class="preco">
+
+                            R$ {{ jogo['preco'] }}
+
+                        </span>
+
+
+                        <a
+                        href="/adicionar-carrinho/{{ jogo['id_jogo'] }}"
+
+                        class="btn-comprar">
+
+                            Comprar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <script>
+    // Esse código roda toda vez que a página tenta ser exibida, inclusive pelo botão "Voltar"
+    window.addEventListener('pageshow', function (event) {
+        // Se a página foi carregada vindo do histórico do navegador (botão voltar)
+        if (event.persisted || (typeof window.performance != "undefined" && window.performance.navigation.type === 2)) {
+            // Força a página a recarregar direto do servidor, ativando o bloqueio do Flask
+            window.location.reload();
+        }
+    });
+</script>
+
+
+</body>
+
+</html>

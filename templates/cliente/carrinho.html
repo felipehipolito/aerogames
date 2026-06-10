@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Carrinho
+
+    </title>
+
+    <link
+    rel="stylesheet"
+
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+    <!-- navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+
+            <h1>
+
+                AEROGAMES
+
+            </h1>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/home">
+
+                Início
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- carrinho -->
+    <section class="carrinho-container">
+
+
+        <h1>
+
+            Seu Carrinho
+
+        </h1>
+
+
+        {% if jogos %}
+
+
+            <div class="carrinho-grid">
+
+
+                {% for jogo in jogos %}
+
+
+                <div class="card-carrinho">
+
+
+                    <img
+                    src="{{ jogo['imagem'] }}">
+
+
+                    <div class="info-carrinho">
+
+
+                        <h2>
+
+                            {{ jogo['titulo'] }}
+
+                        </h2>
+
+
+                        <p>
+
+                            {{ jogo['descricao'] }}
+
+                        </p>
+
+
+                        <span>
+
+                            R$ {{ jogo['preco'] }}
+
+                        </span>
+
+                        <a
+                        href="/remover-carrinho/{{ jogo['id_jogo'] }}"
+
+                        class="btn-remover">
+
+                            Remover
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="total-carrinho">
+
+                Total:
+                R$ {{ total }}
+
+            </div>
+
+            <a
+            href="/checkout"
+
+            class="btn-checkout">
+
+                Finalizar Compra
+
+            </a>
+
+
+        {% else %}
+
+
+            <p class="carrinho-vazio">
+
+                Seu carrinho está vazio.
+
+            </p>
+
+
+        {% endif %}
+
+    </section>
+
+
+</body>
+
+</html>

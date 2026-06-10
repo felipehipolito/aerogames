@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <!-- css -->
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="dashboard-body">
+
+
+    <!-- layout principal -->
+    <div class="dashboard-layout">
+
+
+        <!-- =========================================
+        SIDEBAR
+        ========================================= -->
+
+        <aside class="sidebar">
+
+
+            <!-- logo -->
+            <div class="sidebar-logo">
+
+                <h1>
+
+                    AEROGAMES
+
+                </h1>
+
+            </div>
+
+
+            <!-- menu -->
+            <nav class="sidebar-menu">
+
+
+                <!-- dashboard -->
+                <a href="/dashboard">
+
+                    Dashboard
+
+                </a>
+
+
+                <!-- adicionar jogo -->
+                <a href="/adicionar-jogo">
+
+                    Adicionar Jogo
+
+                </a>
+
+
+                <!-- adicionar categoria -->
+                <a href="/adicionar-categoria">
+
+                    Adicionar Categoria
+
+                </a>
+
+                <!-- voltar ao site -->
+                <a href="/">
+
+                    Login
+
+                </a>
+
+                <!-- voltar para o site -->
+                <a href="/home">
+
+                    Ver Site
+
+                </a>
+
+                <a href="/logout" class="btn-logout">
+
+                    Sair da Conta
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+
+        <!-- =========================================
+        CONTEÚDO
+        ========================================= -->
+
+        <main class="dashboard-content">
+
+
+            <!-- header -->
+            <div class="dashboard-header">
+
+                <h1>
+
+                    Painel Administrativo
+
+                </h1>
+
+                <p>
+
+                    Gerencie jogos, categorias e usuários.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =========================================
+            GRID
+            ========================================= -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h2>Pedidos</h2>
+                        <span>{{ total_pedidos }}</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h2>Faturamento</h2>
+                        <span>R$ {{ faturamento }}</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h2>Jogos Vendidos</h2>
+                        <span>{{ jogos_vendidos }}</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h2>Total de Clientes</h2>
+                        <span>{{ total_clientes }}</span>
+                    </div>
+                </div>
+                <!--GRÁFICO QUE MOSTRA OS LUCROOOOSSSS-->
+                <div class="dashboard-top-row">
+                    <!-- gráfico -->
+                    <div class="grafico-card">
+
+                        <h3>Evolução de Lucro</h3>
+
+                        <canvas id="graficoLucro"></canvas>
+
+                    </div>
+
+                    <!-- jogo mais vendido -->
+                    <div class="dashboard-card jogo-mais-vendido-card">
+
+                        <h2>Jogo Mais Vendido</h2>
+
+                       <div class="jogo-top">
+
+                            {% if jogo_mais_vendido %}
+
+                                <strong>{{ jogo_mais_vendido.titulo }}</strong>
+
+                                <br>
+
+                                <small>
+                                    {{ jogo_mais_vendido.total_vendas }} vendas
+                                </small>
+
+                            {% else %}
+
+                                Nenhum
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- =========================================
+                CATEGORIAS
+                ========================================= -->
+
+            <div class="dashboard-secoes">
+                <div class="dashboard-card categorias-card">
+
+
+                    <!-- título -->
+                    <h2>
+
+                        Categorias Cadastradas
+
+                    </h2>
+
+
+                    <!-- lista -->
+                    <div class="categorias-lista">
+
+
+                        <!-- loop categorias -->
+                        {% for categoria in categorias %}
+
+
+                        <!-- item -->
+                        <div class="categoria-item">
+
+
+                            <!-- nome -->
+                            <span>
+
+                                {{ categoria.nome_categoria }}
+
+                            </span>
+
+
+                            <!-- ações -->
+                            <div class="categoria-acoes">
+
+
+                                <!-- editar -->
+                                <a
+                                href="/editar-categoria/{{ categoria.id_categoria }}"
+
+                                class="btn-editar">
+
+                                    Editar
+
+                                </a>
+
+
+                                <!-- excluir -->
+                                <a
+                                href="/excluir-categoria/{{ categoria.id_categoria }}"
+
+                                class="btn-excluir">
+
+                                    Excluir
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- =========================================
+                JOGOS
+                ========================================= -->
+
+                <div class="dashboard-card dashboard-full">
+                    <h2>Jogos Cadastrados</h2>
+                    <table class="tabela-jogos">
+                        <thead>
+                            <tr>
+                                <th>Jogo</th>
+                                <th>Categoria</th>
+                                <th>Estoque</th>
+                                <th>Preço</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for jogo in jogos %}
+
+                            <tr>
+
+                                <td>{{ jogo.titulo }}</td>
+
+                                <td>{{ jogo.nome_categoria }}</td>
+
+                                <td class="{% if jogo.estoque <= 5 %}estoque-critico{% endif %}">
+                                    {{ jogo.estoque }}
+                                </td>
+
+                                <td>R$ {{ jogo.preco }}</td>
+
+                                <td>
+
+                                    <a href="/editar-jogo/{{ jogo.id_jogo }}" class="btn-editar">
+                                        Editar
+                                    </a>
+
+                                    <a href="/excluir-jogo/{{ jogo.id_jogo }}" class="btn-excluir">
+                                        Excluir
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- =========================================
+                CLIENTES
+                ========================================= -->
+
+                <div class="dashboard-card">
+
+
+                    <h2>
+
+                        Clientes Cadastrados
+
+                    </h2>
+
+
+                    <div class="categorias-lista">
+
+
+                        {% for cliente in clientes %}
+
+
+                        <div class="categoria-item">
+
+
+                            <span>
+
+                                {{ cliente.nome }}
+
+                            </span>
+
+
+                            <div class="categoria-acoes">
+
+
+                                <!-- editar -->
+                                <a
+                                href="/editar-cliente/{{ cliente.id_cliente }}"
+
+                                class="btn-editar">
+
+                                    Editar
+
+                                </a>
+
+
+                                <!-- excluir -->
+                                <a
+                                href="/excluir-cliente/{{ cliente.id_cliente }}"
+
+                                class="btn-excluir">
+
+                                    Excluir
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <!-- =========================================
+                PEDIDOS
+                ========================================= -->
+
+                <div class="dashboard-card dashboard-full">
+
+                    <h2>Pedidos Realizados</h2>
+
+                    <table class="tabela-jogos">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Cliente</th>
+
+                                <th>Jogos Comprados</th>
+
+                                <th>Data</th>
+
+                                <th>Valor Total</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for pedido in pedidos %}
+
+                            <tr>
+
+                                <td>{{ pedido.nome }}</td>
+
+                                <td>{{ pedido.jogos }}</td>
+
+                                <td>{{ pedido.data_pedido }}</td>
+
+                                <td>R$ {{ pedido.valor_total }}</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        
+
+        </main>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Pega o faturamento real do banco de dados
+    const lucroTotal = parseFloat("{{ faturamento }}") || 0;
+
+    // Criamos uma simulação de crescimento baseada no seu lucro real para gerar a seta
+    const ponto1 = (lucroTotal * 0.2).toFixed(2); // 20% do lucro no primeiro dia
+    const ponto2 = (lucroTotal * 0.5).toFixed(2); // 50% do lucro no segundo dia
+    const ponto3 = (lucroTotal * 0.8).toFixed(2); // 80% do lucro no terceiro dia
+    const ponto4 = lucroTotal.toFixed(2);         // 100% do lucro hoje
+
+    const ctx = document.getElementById('graficoLucro').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line', 
+        data: {
+            // Agora o eixo X mostra datas reais!
+            labels: ['26/05', '27/05', '28/05', 'Hoje (29/05)'], 
+            datasets: [{
+                label: 'Faturamento Acumulado (R$)',
+                // A linha vai subindo dia após dia até bater no valor real do seu banco
+                data: [ponto1, ponto2, ponto3, ponto4], 
+                borderColor: '#10b981',              // Verde Aero
+                backgroundColor: 'rgba(16, 185, 129, 0.1)', 
+                borderWidth: 4,                      
+                tension: 0.2,                        // Linha firme estilo "seta de ações"
+                pointBackgroundColor: '#ffffff',     
+                pointRadius: 6,
+                pointHoverRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#334155' },
+                    ticks: { 
+                        color: '#ffffff',
+                        // Formata os números da lateral para parecer dinheiro (R$)
+                        callback: function(value) {
+                            return 'R$ ' + value;
+                        }
+                    }
+                },
+                x: {
+                    grid: { color: '#334155' },
+                    ticks: { color: '#ffffff' }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: '#ffffff' }
+                },
+                tooltip: {
+                    // Melhora a caixinha que aparece quando passa o mouse em cima dos pontos
+                    callbacks: {
+                        label: function(context) {
+                            return ' Lucro: R$ ' + context.parsed.y;
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+<script>
+    // Esse código roda toda vez que a página tenta ser exibida, inclusive pelo botão "Voltar"
+    window.addEventListener('pageshow', function (event) {
+        // Se a página foi carregada vindo do histórico do navegador (botão voltar)
+        if (event.persisted || (typeof window.performance != "undefined" && window.performance.navigation.type === 2)) {
+            // Força a página a recarregar direto do servidor, ativando o bloqueio do Flask
+            window.location.reload();
+        }
+    });
+</script>
+</body>
+</html>

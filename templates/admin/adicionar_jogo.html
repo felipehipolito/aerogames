@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Adicionar Jogo</title>
+
+    <!-- css -->
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body class="dashboard-body">
+
+    <!-- container -->
+    <div class="form-jogo-container">
+
+        <h1>Adicionar Novo Jogo</h1>
+
+        <!-- formulário -->
+        <form method="POST">
+
+            <!-- título -->
+            <input
+            type="text"
+            name="titulo"
+            placeholder="Título do jogo"
+            required>
+
+            <!-- descrição -->
+            <textarea
+            name="descricao"
+            placeholder="Descrição do jogo"
+            required></textarea>
+
+            <!-- preço -->
+            <input
+            type="number"
+            step="0.01"
+            name="preco"
+            placeholder="Preço"
+            required>
+
+            <!-- categoria -->
+            <select name="id_categoria" required>
+
+                <option value="">
+
+                    Selecione uma categoria
+
+                </option>
+
+                {% for categoria in categorias %}
+
+                <option value="{{ categoria.id_categoria }}">
+
+                    {{ categoria.nome_categoria }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- imagem -->
+            <input
+            type="text"
+            name="imagem"
+            placeholder="URL da imagem"
+            required>
+
+
+            <input
+            type="number"
+
+            name="estoque"
+
+            placeholder="Estoque"
+
+            required>
+
+            <!-- botão -->
+            <button type="submit">
+
+                Adicionar Jogo
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

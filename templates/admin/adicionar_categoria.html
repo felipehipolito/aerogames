@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Adicionar Categoria</title>
+
+    <!-- css -->
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body class="dashboard-body">
+
+    <!-- container -->
+    <div class="form-jogo-container">
+
+        <!-- título -->
+        <h1>
+
+            Nova Categoria
+
+        </h1>
+
+
+        <!-- formulário -->
+        <form method="POST">
+
+            <!-- nome categoria -->
+            <input
+            type="text"
+            name="nome_categoria"
+            placeholder="Nome da categoria"
+            required>
+
+
+            <!-- botão -->
+            <button type="submit">
+
+                Adicionar Categoria
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

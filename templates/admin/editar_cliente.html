@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Editar Cliente
+
+    </title>
+
+
+    <!-- css -->
+    <link
+    rel="stylesheet"
+
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+    <!-- container -->
+    <div class="form-jogo-container">
+
+
+        <!-- título -->
+        <h1>
+
+            Editar Cliente
+
+        </h1>
+
+
+       <!-- formulário -->
+<form method="POST">
+
+
+    <!-- nome -->
+    <label>
+
+        Nome
+
+    </label>
+
+    <input
+    type="text"
+
+    name="nome"
+
+    value="{{ cliente.nome }}"
+
+    required>
+
+
+    <!-- email -->
+    <label>
+
+        Email
+
+    </label>
+
+    <input
+    type="email"
+
+    name="email"
+
+    value="{{ cliente.email }}"
+
+    required>
+
+
+    <!-- senha -->
+    <label>
+
+        Senha
+
+    </label>
+
+    <input
+    type="password"
+
+    name="senha"
+
+    value="{{ cliente.senha }}"
+
+
+    required>
+
+
+    <!-- botão -->
+    <button type="submit">
+
+        Salvar Alterações
+
+    </button>
+
+</form>
+
+
+        <!-- voltar -->
+        <a
+        href="/dashboard"
+
+        class="btn-voltar">
+
+            Voltar ao Dashboard
+
+        </a>
+
+    </div>
+
+
+</body>
+
+</html>

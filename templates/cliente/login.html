@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aerogames</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body class="login-body">
+
+    <!-- fundo blur -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+
+    <!-- container -->
+    <div class="login-container">
+
+    <!-- esquerda -->
+    <div class="login-left">
+
+        <div class="logo-area">
+
+            <img
+                src="{{ url_for('static', filename='img/logo.png') }}"
+                class="logo-login"
+            >
+
+            <h1>AEROGAMES</h1>
+
+        </div>
+
+        <p>
+            Explore jogos incríveis, promoções exclusivas
+            e experiências épicas em uma plataforma moderna
+            feita para gamers.
+        </p>
+
+    </div>
+
+
+        <!-- direita -->
+        <div class="login-box">
+
+            <!-- login -->
+            <div id="login">
+
+                <h2>Login</h2>
+                {% if erro %}
+
+                    <div class="mensagem-erro">
+
+                        {{ erro }}
+
+                    </div>
+
+                    {% endif %}
+
+                <form method="POST">
+
+                    <input type="hidden" name="acao" value="login">
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        name="senha"
+                        placeholder="Senha"
+                        required
+                    >
+
+                    <button type="submit">
+                        Entrar
+                    </button>
+
+                </form>
+
+                <span onclick="mostrarCadastro()">
+                    Criar conta
+                </span>
+
+            </div>
+
+
+            <!-- cadastro -->
+            <div id="cadastro" style="display:none;">
+
+                <h2>Cadastro</h2>
+
+                <form method="POST">
+
+                    <input type="hidden" name="acao" value="cadastro">
+
+                    <input
+                        type="text"
+                        name="nome"
+                        placeholder="Nome"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        name="senha"
+                        placeholder="Senha"
+                        required
+                    >
+
+                    <button type="submit">
+                        Criar conta
+                    </button>
+
+                </form>
+
+                <span onclick="mostrarLogin()">
+                    Já tenho conta
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function mostrarCadastro() {
+
+            document.getElementById('login').style.display = 'none'
+
+            document.getElementById('cadastro').style.display = 'block'
+
+        }
+
+        function mostrarLogin() {
+
+            document.getElementById('cadastro').style.display = 'none'
+
+            document.getElementById('login').style.display = 'block'
+
+        }
+
+    </script>
+
+</body>
+</html>
